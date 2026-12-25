@@ -227,8 +227,8 @@ export function generateHtmlIntegrationSnippet(gameId: string, sdkUrl: string): 
 }
 
 export function generateCloudflareWorkerSnippet(catalogJsonText: string): string {
-  return `// Cloudflare Worker — Hosting catalog.json gratis dengan CORS & edge cache
-// Deploy di Cloudflare Workers untuk menyajikan URL publik stabil bagi Android.
+  return `// Cloudflare Worker (Statis) — Hosting catalog.json gratis dengan CORS
+// Catatan: setiap tambah/edit game, salin ulang JSON lalu deploy ulang Worker ini.
 const CATALOG_DATA = ${catalogJsonText.trim()};
 
 export default {
@@ -237,7 +237,7 @@ export default {
     const corsHeaders = {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, OPTIONS',
-      'Cache-Control': 'public, max-age=300',
+      'Cache-Control': 'public, max-age=30, must-revalidate',
     };
 
     if (request.method === 'OPTIONS') {
@@ -255,6 +255,112 @@ export default {
     }
 
     return new Response('Not Found', { status: 404, headers: corsHeaders });
+  },
+};`;
+}
+
+export function generateAutoSyncWorkerSnippet(params: {
+  projectId: string;
+  databaseId: string;
+  catalogId: string;
+}): string {
+  const { projectId, databaseId, catalogId } = params;
+  return `// Cloudflare Worker (Auto-Sync) — Baca langsung dari Cloud Firestore ke catalog.json
+// Cukup deploy 1x! Setiap tambah/edit/hapus game di Gabut Studio (saat Login Google
+// & "Publikasikan untuk Android" aktif) akan OTOMATIS tampil di Android tanpa redeploy Worker.
+const PROJECT_ID = '${projectId}';
+const DATABASE_ID = '${databaseId}';
+const CATALOG_ID = '${catalogId}';
+
+const BASE = \`https://firestore.googleapis.com/v1/projects/\${PROJECT_ID}/databases/\${DATABASE_ID}/documents\`;
+
+function unwrap(field, fallback) {
+  if (!field) return fallback;
+  if ('stringValue' in field) return field.stringValue;
+  if ('integerValue' in field) return Number(field.integerValue);
+  if ('doubleValue' in field) return Number(field.doubleValue);
+  if ('booleanValue' in field) return field.booleanValue;
+  if ('arrayValue' in field) {
+    return (field.arrayValue.values || []).map((v) => unwrap(v, ''));
+  }
+  return fallback;
+}
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const corsHeaders = {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, OPTIONS',
+      'Cache-Control': 'public, max-age=15, must-revalidate',
+    };
+
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: corsHeaders });
+    }
+
+    if (url.pathname !== '/catalog.json' && url.pathname !== '/') {
+      return new Response('Not Found', { status: 404, headers: corsHeaders });
+    }
+
+    try {
+      const [catRes, gamesRes] = await Promise.all([
+        fetch(\`\${BASE}/catalogs/\${encodeURIComponent(CATALOG_ID)}\`),
+        fetch(\`\${BASE}/catalogs/\${encodeURIComponent(CATALOG_ID)}/games?pageSize=100\`),
+      ]);
+
+      if (!catRes.ok) {
+        return new Response(
+          JSON.stringify({ error: 'Katalog tidak ditemukan atau belum dipublikasikan (isPublic=true).' }),
+          { status: catRes.status, headers: { ...corsHeaders, 'Content-Type': 'application/json; charset=utf-8' } }
+        );
+      }
+
+      const catDoc = await catRes.json();
+      const catFields = catDoc.fields || {};
+      const gamesData = gamesRes.ok ? await gamesRes.json() : { documents: [] };
+
+      const games = (gamesData.documents || [])
+        .map((doc) => {
+          const f = doc.fields || {};
+          return {
+            id: unwrap(f.id, ''),
+            title: unwrap(f.title, ''),
+            description: unwrap(f.description, ''),
+            url: unwrap(f.url, ''),
+            thumbnail: unwrap(f.thumbnail, ''),
+            category: unwrap(f.category, 'casual'),
+            orientation: unwrap(f.orientation, 'portrait'),
+            version: unwrap(f.version, '1.0.0'),
+            minAppVersion: unwrap(f.minAppVersion, 1),
+            enabled: unwrap(f.enabled, true),
+            featured: unwrap(f.featured, false),
+            sortOrder: unwrap(f.sortOrder, 0),
+          };
+        })
+        .sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title));
+
+      const payload = {
+        schemaVersion: unwrap(catFields.schemaVersion, 1),
+        updatedAt: new Date().toISOString().slice(0, 10),
+        name: unwrap(catFields.name, 'Gabut Games Catalog'),
+        baseUrl: unwrap(catFields.baseUrl, ''),
+        sdkUrl: unwrap(catFields.sdkUrl, ''),
+        minAppVersion: unwrap(catFields.minAppVersion, 1),
+        allowedDomains: unwrap(catFields.allowedDomains, []),
+        games,
+      };
+
+      return new Response(JSON.stringify(payload, null, 2), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json; charset=utf-8' },
+      });
+    } catch (err) {
+      return new Response(
+        JSON.stringify({ error: String(err) }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json; charset=utf-8' } }
+      );
+    }
   },
 };`;
 }
@@ -374,10 +480,14 @@ ${domainSetLines}
 
     suspend fun fetchCatalog(appVersionCode: Int = 1): Result<GameCatalog> = withContext(Dispatchers.IO) {
         try {
-            val conn = (URL(catalogUrl).openConnection() as HttpURLConnection).apply {
+            val separator = if (catalogUrl.contains("?")) "&" else "?"
+            val freshUrl = "$catalogUrl\${separator}t=\${System.currentTimeMillis()}"
+            val conn = (URL(freshUrl).openConnection() as HttpURLConnection).apply {
                 connectTimeout = 8_000
                 readTimeout = 8_000
+                useCaches = false
                 setRequestProperty("Accept", "application/json")
+                setRequestProperty("Cache-Control", "no-cache")
             }
             val code = conn.responseCode
             if (code in 200..299) {

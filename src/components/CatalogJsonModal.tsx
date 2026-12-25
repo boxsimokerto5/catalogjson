@@ -1,8 +1,11 @@
 import { Check, Copy, Download, Upload, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { buildExportCatalogJson } from '../lib/defaults';
-import { buildFirestoreRestUrl } from '../lib/firebase';
-import { generateCloudflareWorkerSnippet } from '../lib/generators';
+import { buildFirestoreRestUrl, FIREBASE_META } from '../lib/firebase';
+import {
+  generateAutoSyncWorkerSnippet,
+  generateCloudflareWorkerSnippet,
+} from '../lib/generators';
 import { isValidHttpsUrl, slugifyGameId } from '../lib/validation';
 import type { CatalogRecord, GameCategory, GameOrientation, GameRecord } from '../types/catalog';
 
@@ -26,7 +29,7 @@ export function CatalogJsonModal({
   onClose,
   onImportGames,
 }: CatalogJsonModalProps) {
-  const [subTab, setSubTab] = useState<'json' | 'worker' | 'import'>('json');
+  const [subTab, setSubTab] = useState<'json' | 'autosync' | 'worker' | 'import'>('json');
   const [copied, setCopied] = useState(false);
   const [importText, setImportText] = useState('');
   const [importMessage, setImportMessage] = useState<string | null>(null);
@@ -42,11 +45,26 @@ export function CatalogJsonModal({
     [jsonText],
   );
 
+  const autoSyncWorkerText = useMemo(
+    () =>
+      generateAutoSyncWorkerSnippet({
+        projectId: FIREBASE_META.projectId,
+        databaseId: FIREBASE_META.databaseId,
+        catalogId: catalog.id,
+      }),
+    [catalog.id],
+  );
+
   const restUrl = useMemo(() => buildFirestoreRestUrl(catalog.id), [catalog.id]);
 
   if (!open) return null;
 
-  const activeText = subTab === 'worker' ? workerText : jsonText;
+  const activeText =
+    subTab === 'autosync'
+      ? autoSyncWorkerText
+      : subTab === 'worker'
+        ? workerText
+        : jsonText;
 
   const handleCopy = async (text: string) => {
     try {
@@ -163,7 +181,7 @@ export function CatalogJsonModal({
         </div>
 
         <div className="px-6 pt-4 pb-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto">
             <button
               type="button"
               onClick={() => setSubTab('json')}
@@ -175,12 +193,21 @@ export function CatalogJsonModal({
             </button>
             <button
               type="button"
+              onClick={() => setSubTab('autosync')}
+              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                subTab === 'autosync' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Worker Auto-Sync
+            </button>
+            <button
+              type="button"
               onClick={() => setSubTab('worker')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                 subTab === 'worker' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Cloudflare Worker
+              Worker Statis
             </button>
             <button
               type="button"
@@ -207,15 +234,15 @@ export function CatalogJsonModal({
                 type="button"
                 onClick={() =>
                   handleDownload(
-                    subTab === 'worker' ? 'worker.js' : 'catalog.json',
+                    subTab === 'json' ? 'catalog.json' : 'worker.js',
                     activeText,
-                    subTab === 'worker' ? 'application/javascript' : 'application/json',
+                    subTab === 'json' ? 'application/json' : 'application/javascript',
                   )
                 }
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Download className="w-3.5 h-3.5" />
-                Unduh {subTab === 'worker' ? 'worker.js' : 'catalog.json'}
+                Unduh {subTab === 'json' ? 'catalog.json' : 'worker.js'}
               </button>
             </div>
           )}
@@ -253,6 +280,15 @@ export function CatalogJsonModal({
             </div>
           ) : (
             <>
+              {subTab === 'autosync' && (
+                <div className="border border-slate-200 rounded-lg p-4 bg-slate-50 text-xs text-slate-600 leading-relaxed">
+                  <strong className="text-slate-900">Cukup deploy 1x ke Cloudflare Worker.</strong>{' '}
+                  {isCloudMode
+                    ? `Worker ini langsung membaca katalog cloud "${catalog.id}" dari Firestore. Pastikan "Publikasikan untuk Android" aktif di Pengaturan.`
+                    : 'Klik Masuk Google dulu di header agar Gabut Studio menyimpan game ke Cloud Firestore dan menampilkan ID katalog cloud Anda di sini.'}
+                </div>
+              )}
+
               <pre className="p-4 bg-slate-950 text-slate-100 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed">
                 {activeText}
               </pre>
