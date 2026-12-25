@@ -1,21 +1,42 @@
 import type { CatalogRecord, ExportedCatalogJson, GameRecord } from '../types/catalog';
 
+export const PUBLIC_CATALOG_BASE_URL = 'https://catalogjson.eccko-w9.workers.dev';
+
 export const PRESET_THUMBNAILS = [
   {
+    id: 'bubble-shooter',
     label: 'Bubble Shooter',
     url: '/src/assets/images/game_bubble_shooter_1798179361154.jpg',
   },
   {
+    id: 'jelly-boom',
     label: 'Jelly Boom',
     url: '/src/assets/images/game_jelly_boom_1798179359748.jpg',
   },
   {
+    id: 'chess-kingdom',
     label: 'Chess Kingdom',
     url: '/src/assets/images/game_chess_kingdom_1798212693730.jpg',
+  },
+  {
+    id: 'blockblast-pingguin',
+    label: 'Block Blast Pingguin',
+    url: '/src/assets/images/game_blockblast_pingguin_1798214036091.jpg',
   },
 ] as const;
 
 export const DEFAULT_CATALOG_ID = 'gabut-main';
+
+export function resolvePublicThumbnailUrl(
+  thumbnail: string,
+  gameId: string,
+  baseUrl?: string,
+): string {
+  const trimmed = thumbnail.trim();
+  if (trimmed.startsWith('https://')) return trimmed;
+  const cleanBase = (baseUrl?.trim() || PUBLIC_CATALOG_BASE_URL).replace(/\/+$/, '');
+  return `${cleanBase}/thumbs/${gameId}.jpg`;
+}
 
 export function createDefaultCatalog(ownerId = 'local'): CatalogRecord {
   return {
@@ -23,17 +44,18 @@ export function createDefaultCatalog(ownerId = 'local'): CatalogRecord {
     ownerId,
     name: 'Gabut Games Catalog',
     schemaVersion: 1,
-    baseUrl: 'https://game.gabutgame.my.id',
+    baseUrl: PUBLIC_CATALOG_BASE_URL,
     sdkUrl: 'https://game.gabutgame.my.id/sdk/gabut-sdk.js',
     minAppVersion: 1,
     allowedDomains: [
       'gabut-bubble-shoter.khususmyasn.workers.dev',
       'game.gabutgame.my.id',
       'chess-kingdom.eccko-w9.workers.dev',
+      'blockblast-pingguin.eccko-w9.workers.dev',
     ],
     isPublic: true,
     createdAt: '2026-12-24T00:00:00.000Z',
-    updatedAt: '2026-12-24T00:00:00.000Z',
+    updatedAt: '2026-12-25T00:00:00.000Z',
   };
 }
 
@@ -96,6 +118,24 @@ export function createDefaultGames(
       createdAt: '2026-12-25T00:00:00.000Z',
       updatedAt: '2026-12-25T00:00:00.000Z',
     },
+    {
+      id: 'blockblast-pingguin',
+      ownerId,
+      catalogId,
+      title: 'Block Blast Pingguin',
+      description: 'Susun balok es bersama pingguin lucu dan bersihkan baris sebanyak mungkin.',
+      url: 'https://blockblast-pingguin.eccko-w9.workers.dev/',
+      thumbnail: PRESET_THUMBNAILS[3].url,
+      category: 'puzzle',
+      orientation: 'portrait',
+      version: '1.0.0',
+      minAppVersion: 1,
+      enabled: true,
+      featured: true,
+      sortOrder: 3,
+      createdAt: '2026-12-25T00:00:00.000Z',
+      updatedAt: '2026-12-25T00:00:00.000Z',
+    },
   ];
 }
 
@@ -117,7 +157,7 @@ export function buildExportCatalogJson(
       title: g.title,
       description: g.description,
       url: g.url,
-      thumbnail: g.thumbnail,
+      thumbnail: resolvePublicThumbnailUrl(g.thumbnail, g.id, catalog.baseUrl),
       category: g.category,
       orientation: g.orientation,
       version: g.version,

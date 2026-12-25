@@ -2,13 +2,14 @@
   "schemaVersion": 1,
   "updatedAt": "2026-12-25",
   "name": "Gabut Games Catalog",
-  "baseUrl": "https://game.gabutgame.my.id",
+  "baseUrl": "https://catalogjson.eccko-w9.workers.dev",
   "sdkUrl": "https://game.gabutgame.my.id/sdk/gabut-sdk.js",
   "minAppVersion": 1,
   "allowedDomains": [
     "gabut-bubble-shoter.khususmyasn.workers.dev",
     "game.gabutgame.my.id",
-    "chess-kingdom.eccko-w9.workers.dev"
+    "chess-kingdom.eccko-w9.workers.dev",
+    "blockblast-pingguin.eccko-w9.workers.dev"
   ],
   "games": [
     {
@@ -16,7 +17,7 @@
       "title": "Gabut Bubble Shooter",
       "description": "Tembak dan pecahkan gelembung warna-warni dengan bidikan presisi.",
       "url": "https://gabut-bubble-shoter.khususmyasn.workers.dev/",
-      "thumbnail": "https://game.gabutgame.my.id/assets/bubble-shooter.png",
+      "thumbnail": "https://catalogjson.eccko-w9.workers.dev/thumbs/bubble-shooter.jpg",
       "category": "arcade",
       "orientation": "portrait",
       "version": "1.0.0",
@@ -30,7 +31,7 @@
       "title": "Jelly Boom",
       "description": "Susun dan ledakkan jeli warna cerah untuk meraih skor tertinggi.",
       "url": "https://game.gabutgame.my.id/game/mini/jellyboom.html",
-      "thumbnail": "https://game.gabutgame.my.id/assets/jellyboom.png",
+      "thumbnail": "https://catalogjson.eccko-w9.workers.dev/thumbs/jelly-boom.jpg",
       "category": "puzzle",
       "orientation": "portrait",
       "version": "1.0.0",
@@ -44,7 +45,7 @@
       "title": "Chess Kingdom",
       "description": "Asah strategi catur klasik melawan lawan di kerajaan papan bidak.",
       "url": "https://chess-kingdom.eccko-w9.workers.dev/",
-      "thumbnail": "https://game.gabutgame.my.id/assets/chess-kingdom.jpg",
+      "thumbnail": "https://catalogjson.eccko-w9.workers.dev/thumbs/chess-kingdom.jpg",
       "category": "board",
       "orientation": "portrait",
       "version": "1.0.0",
@@ -52,6 +53,20 @@
       "enabled": true,
       "featured": true,
       "sortOrder": 2
+    },
+    {
+      "id": "blockblast-pingguin",
+      "title": "Block Blast Pingguin",
+      "description": "Susun balok es bersama pingguin lucu dan bersihkan baris sebanyak mungkin.",
+      "url": "https://blockblast-pingguin.eccko-w9.workers.dev/",
+      "thumbnail": "https://catalogjson.eccko-w9.workers.dev/thumbs/blockblast-pingguin.jpg",
+      "category": "puzzle",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "minAppVersion": 1,
+      "enabled": true,
+      "featured": true,
+      "sortOrder": 3
     }
   ]
 }

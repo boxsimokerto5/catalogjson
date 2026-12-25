@@ -287,7 +287,7 @@ function unwrap(field, fallback) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     const corsHeaders = {
       'Access-Control-Allow-Origin': '*',
@@ -299,7 +299,13 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders });
     }
 
+    // Sajikan file gambar thumbnail statis (public/thumbs/<id>.jpg) lewat Cloudflare Static Assets
+    if (url.pathname.startsWith('/thumbs/') && env && env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+
     if (url.pathname !== '/catalog.json' && url.pathname !== '/') {
+      if (env && env.ASSETS) return env.ASSETS.fetch(request);
       return new Response('Not Found', { status: 404, headers: corsHeaders });
     }
 
@@ -323,12 +329,17 @@ export default {
       const games = (gamesData.documents || [])
         .map((doc) => {
           const f = doc.fields || {};
+          const gameId = unwrap(f.id, '');
+          const rawThumb = String(unwrap(f.thumbnail, '') || '').trim();
+          const publicThumb = rawThumb.startsWith('https://')
+            ? rawThumb
+            : \`\${url.origin}/thumbs/\${gameId}.jpg\`;
           return {
-            id: unwrap(f.id, ''),
+            id: gameId,
             title: unwrap(f.title, ''),
             description: unwrap(f.description, ''),
             url: unwrap(f.url, ''),
-            thumbnail: unwrap(f.thumbnail, ''),
+            thumbnail: publicThumb,
             category: unwrap(f.category, 'casual'),
             orientation: unwrap(f.orientation, 'portrait'),
             version: unwrap(f.version, '1.0.0'),
@@ -344,7 +355,7 @@ export default {
         schemaVersion: unwrap(catFields.schemaVersion, 1),
         updatedAt: new Date().toISOString().slice(0, 10),
         name: unwrap(catFields.name, 'Gabut Games Catalog'),
-        baseUrl: unwrap(catFields.baseUrl, ''),
+        baseUrl: unwrap(catFields.baseUrl, url.origin),
         sdkUrl: unwrap(catFields.sdkUrl, ''),
         minAppVersion: unwrap(catFields.minAppVersion, 1),
         allowedDomains: unwrap(catFields.allowedDomains, []),

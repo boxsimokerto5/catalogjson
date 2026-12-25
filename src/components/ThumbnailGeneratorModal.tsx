@@ -388,14 +388,22 @@ export function ThumbnailGeneratorModal({
     link.remove();
   };
 
-  const handleDownloadPreset = (url: string, label: string) => {
-    const filename = `${slugifyGameId(label) || 'cover'}.jpg`;
+  const handleDownloadPreset = (url: string, gameId: string) => {
+    const filename = `${slugifyGameId(gameId) || 'cover'}.jpg`;
     const link = document.createElement('a');
     link.href = url;
     link.download = filename;
     document.body.appendChild(link);
     link.click();
     link.remove();
+  };
+
+  const handleDownloadAllPresets = () => {
+    PRESET_THUMBNAILS.forEach((preset, idx) => {
+      setTimeout(() => {
+        handleDownloadPreset(preset.url, preset.id);
+      }, idx * 250);
+    });
   };
 
   const handlePickExistingGame = (gameId: string) => {
@@ -471,9 +479,19 @@ export function ThumbnailGeneratorModal({
 
             {/* Downloadable preset AI-illustrated covers already bundled */}
             <div className="pt-3 border-t border-slate-200 space-y-2.5">
-              <p className="text-xs font-medium text-slate-700">
-                Cover Ilustrasi Siap Unduh (Game Awal)
-              </p>
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-medium text-slate-700">
+                  Cover Ilustrasi Siap Unduh ({PRESET_THUMBNAILS.length} game)
+                </p>
+                <button
+                  type="button"
+                  onClick={handleDownloadAllPresets}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50 transition-colors cursor-pointer"
+                >
+                  <Download className="w-3 h-3" />
+                  Unduh Semua
+                </button>
+              </div>
               <div className="grid grid-cols-2 gap-3">
                 {PRESET_THUMBNAILS.map((preset) => (
                   <div
@@ -486,9 +504,14 @@ export function ThumbnailGeneratorModal({
                       className="w-full aspect-[4/3] object-cover"
                     />
                     <div className="p-2 flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-slate-800 truncate">
-                        {preset.label}
-                      </span>
+                      <div className="min-w-0">
+                        <span className="block text-xs font-medium text-slate-800 truncate">
+                          {preset.label}
+                        </span>
+                        <span className="block text-[10px] font-mono text-slate-500 truncate">
+                          {preset.id}.jpg
+                        </span>
+                      </div>
                       <div className="flex items-center gap-1 shrink-0">
                         {onApplyPresetUrl && (
                           <button
@@ -504,8 +527,8 @@ export function ThumbnailGeneratorModal({
                         )}
                         <button
                           type="button"
-                          onClick={() => handleDownloadPreset(preset.url, preset.label)}
-                          aria-label={`Unduh ${preset.label}`}
+                          onClick={() => handleDownloadPreset(preset.url, preset.id)}
+                          aria-label={`Unduh ${preset.id}.jpg`}
                           className="p-1 text-slate-600 hover:text-slate-900 hover:bg-slate-200 rounded cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" />
@@ -661,7 +684,7 @@ export function ThumbnailGeneratorModal({
                 Cara pasang di Android
               </p>
               <p>
-                Unduh file <span className="font-mono">.jpg</span> di atas (atau cover ilustrasi), upload ke repo GitHub / Cloudflare Pages / R2 (misalnya <span className="font-mono">assets/{slugifyGameId(fileSlug || title) || 'game'}.jpg</span>), lalu isi link <span className="font-mono">https://...</span> itu ke kolom <strong>URL Thumbnail</strong> di <span className="font-mono">catalog.json</span>.
+                Unduh file <span className="font-mono">{slugifyGameId(fileSlug || title) || 'game'}.jpg</span> di atas lalu taruh di folder <span className="font-mono">public/thumbs/</span> pada repo GitHub <strong>catalogjson</strong>. Saat di-export, <span className="font-mono">catalog.json</span> otomatis mengarah ke <span className="font-mono">https://catalogjson.eccko-w9.workers.dev/thumbs/{slugifyGameId(fileSlug || title) || 'game'}.jpg</span>.
               </p>
             </div>
           </div>

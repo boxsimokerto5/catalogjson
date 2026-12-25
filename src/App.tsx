@@ -34,17 +34,22 @@ import type { ActiveTab, CatalogRecord, GameCategory, GameRecord } from './types
 
 const LOCAL_CATALOG_KEY = 'gabut_studio_catalog_v1';
 const LOCAL_GAMES_KEY = 'gabut_studio_games_v1';
-const CHESS_SEED_FLAG = 'gabut_seed_chess_kingdom_v1';
+const SEED_SYNC_FLAG = 'gabut_seed_sync_v2';
 
 function readLocalCatalog(): CatalogRecord {
   try {
     const raw = localStorage.getItem(LOCAL_CATALOG_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as CatalogRecord;
-      if (!localStorage.getItem(CHESS_SEED_FLAG)) {
-        const host = 'chess-kingdom.eccko-w9.workers.dev';
-        if (Array.isArray(parsed.allowedDomains) && !parsed.allowedDomains.includes(host)) {
-          parsed.allowedDomains = [...parsed.allowedDomains, host];
+      if (!localStorage.getItem(SEED_SYNC_FLAG)) {
+        const extraHosts = [
+          'chess-kingdom.eccko-w9.workers.dev',
+          'blockblast-pingguin.eccko-w9.workers.dev',
+        ];
+        const current = Array.isArray(parsed.allowedDomains) ? parsed.allowedDomains : [];
+        parsed.allowedDomains = Array.from(new Set([...current, ...extraHosts]));
+        if (!parsed.baseUrl || parsed.baseUrl === 'https://game.gabutgame.my.id') {
+          parsed.baseUrl = 'https://catalogjson.eccko-w9.workers.dev';
         }
       }
       return parsed;
@@ -62,12 +67,14 @@ function readLocalGames(): GameRecord[] {
     if (raw) {
       const parsed = JSON.parse(raw) as GameRecord[];
       if (Array.isArray(parsed)) {
-        if (!localStorage.getItem(CHESS_SEED_FLAG)) {
-          const chess = defaults.find((g) => g.id === 'chess-kingdom');
-          if (chess && !parsed.some((g) => g.id === 'chess-kingdom')) {
-            parsed.push(chess);
+        if (!localStorage.getItem(SEED_SYNC_FLAG)) {
+          for (const id of ['chess-kingdom', 'blockblast-pingguin']) {
+            const seed = defaults.find((g) => g.id === id);
+            if (seed && !parsed.some((g) => g.id === id)) {
+              parsed.push(seed);
+            }
           }
-          localStorage.setItem(CHESS_SEED_FLAG, '1');
+          localStorage.setItem(SEED_SYNC_FLAG, '1');
         }
         return parsed;
       }
@@ -75,7 +82,7 @@ function readLocalGames(): GameRecord[] {
   } catch {
     // Fallback to default
   }
-  localStorage.setItem(CHESS_SEED_FLAG, '1');
+  localStorage.setItem(SEED_SYNC_FLAG, '1');
   return defaults;
 }
 
