@@ -1,6 +1,7 @@
 import {
   Code2,
   ExternalLink,
+  Image as ImageIcon,
   LayoutGrid,
   List,
   Pencil,
@@ -27,6 +28,7 @@ interface CatalogViewProps {
   onLaunchSimulator: (game: GameRecord) => void;
   onOpenExport: () => void;
   onOpenSettings: () => void;
+  onOpenThumbnailGenerator: (game?: GameRecord) => void;
 }
 
 export function CatalogView({
@@ -41,6 +43,7 @@ export function CatalogView({
   onLaunchSimulator,
   onOpenExport,
   onOpenSettings,
+  onOpenThumbnailGenerator,
 }: CatalogViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<GameCategory | 'all'>('all');
@@ -83,6 +86,14 @@ export function CatalogView({
           >
             <Settings2 className="w-4 h-4" />
             Pengaturan
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenThumbnailGenerator()}
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <ImageIcon className="w-4 h-4" />
+            Thumbnail
           </button>
           <button
             type="button"

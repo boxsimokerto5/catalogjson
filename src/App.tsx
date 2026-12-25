@@ -8,6 +8,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { GameEditorModal } from './components/GameEditorModal';
 import { MiniSdkView } from './components/MiniSdkView';
 import { SimulatorView } from './components/SimulatorView';
+import { ThumbnailGeneratorModal } from './components/ThumbnailGeneratorModal';
 import { TopBar } from './components/TopBar';
 import {
   createDefaultCatalog,
@@ -29,7 +30,7 @@ import {
   seedInitialCloudCatalog,
   updateCatalogCloud,
 } from './services/catalogService';
-import type { ActiveTab, CatalogRecord, GameRecord } from './types/catalog';
+import type { ActiveTab, CatalogRecord, GameCategory, GameRecord } from './types/catalog';
 
 const LOCAL_CATALOG_KEY = 'gabut_studio_catalog_v1';
 const LOCAL_GAMES_KEY = 'gabut_studio_games_v1';
@@ -74,6 +75,12 @@ function StudioApp() {
   const [editingGame, setEditingGame] = useState<GameRecord | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [thumbOpen, setThumbOpen] = useState(false);
+  const [thumbInitialGame, setThumbInitialGame] = useState<{
+    id: string;
+    title: string;
+    category: GameCategory;
+  } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<GameRecord | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -300,6 +307,12 @@ function StudioApp() {
             }}
             onOpenExport={() => setExportOpen(true)}
             onOpenSettings={() => setSettingsOpen(true)}
+            onOpenThumbnailGenerator={(game) => {
+              setThumbInitialGame(
+                game ? { id: game.id, title: game.title, category: game.category } : null,
+              );
+              setThumbOpen(true);
+            }}
           />
         )}
 
@@ -346,6 +359,17 @@ function StudioApp() {
         existingIds={games.map((g) => g.id)}
         onClose={() => setEditorOpen(false)}
         onSave={handleSaveGame}
+        onOpenThumbnailGenerator={(draft) => {
+          setThumbInitialGame(draft);
+          setThumbOpen(true);
+        }}
+      />
+
+      <ThumbnailGeneratorModal
+        open={thumbOpen}
+        initialGame={thumbInitialGame}
+        games={games}
+        onClose={() => setThumbOpen(false)}
       />
 
       <CatalogJsonModal

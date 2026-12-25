@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { Image as ImageIcon, X } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { PRESET_THUMBNAILS } from '../lib/defaults';
 import {
@@ -19,6 +19,11 @@ interface GameEditorModalProps {
   existingIds: string[];
   onClose: () => void;
   onSave: (game: GameRecord, isExisting: boolean) => Promise<void>;
+  onOpenThumbnailGenerator?: (draft: {
+    id: string;
+    title: string;
+    category: GameCategory;
+  }) => void;
 }
 
 export function GameEditorModal({
@@ -30,6 +35,7 @@ export function GameEditorModal({
   existingIds,
   onClose,
   onSave,
+  onOpenThumbnailGenerator,
 }: GameEditorModalProps) {
   const isEditing = Boolean(editingGame);
   const [id, setId] = useState('');
@@ -260,6 +266,22 @@ export function GameEditorModal({
                     {preset.label}
                   </button>
                 ))}
+                {onOpenThumbnailGenerator && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenThumbnailGenerator({
+                        id: id || slugifyGameId(title) || 'game-cover',
+                        title: title || 'Game Baru',
+                        category,
+                      })
+                    }
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md border border-slate-300 text-slate-700 bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer"
+                  >
+                    <ImageIcon className="w-3 h-3" />
+                    Buat Cover
+                  </button>
+                )}
               </div>
             </div>
             <GameThumbnail
