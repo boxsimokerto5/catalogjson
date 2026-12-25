@@ -1,0 +1,6 @@
+{
+  "name": "Gabut Studio",
+  "description": "Studio pengelola katalog game HTML5 (catalog.json), simulator WebView Android, dan generator Mini SDK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

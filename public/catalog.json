@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-24",
+  "name": "Gabut Games Catalog",
+  "baseUrl": "https://game.gabutgame.my.id",
+  "sdkUrl": "https://game.gabutgame.my.id/sdk/gabut-sdk.js",
+  "minAppVersion": 1,
+  "allowedDomains": [
+    "gabut-bubble-shoter.khususmyasn.workers.dev",
+    "game.gabutgame.my.id"
+  ],
+  "games": [
+    {
+      "id": "bubble-shooter",
+      "title": "Gabut Bubble Shooter",
+      "description": "Tembak dan pecahkan gelembung warna-warni dengan bidikan presisi.",
+      "url": "https://gabut-bubble-shoter.khususmyasn.workers.dev/",
+      "thumbnail": "https://game.gabutgame.my.id/assets/bubble-shooter.png",
+      "category": "arcade",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "minAppVersion": 1,
+      "enabled": true,
+      "featured": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "jelly-boom",
+      "title": "Jelly Boom",
+      "description": "Susun dan ledakkan jeli warna cerah untuk meraih skor tertinggi.",
+      "url": "https://game.gabutgame.my.id/game/mini/jellyboom.html",
+      "thumbnail": "https://game.gabutgame.my.id/assets/jellyboom.png",
+      "category": "puzzle",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "minAppVersion": 1,
+      "enabled": true,
+      "featured": true,
+      "sortOrder": 1
+    }
+  ]
+}

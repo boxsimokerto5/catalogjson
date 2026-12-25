@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "Catalog": {
+      "title": "Catalog",
+      "description": "Game catalog configuration and metadata owned by a developer account.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the catalog owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the game catalog."
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "description": "Numeric schema version for Android client compatibility."
+        },
+        "baseUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Public base URL where catalog assets and SDK are hosted."
+        },
+        "sdkUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Public URL of the hosted gabut-sdk.js script."
+        },
+        "minAppVersion": {
+          "type": "integer",
+          "description": "Minimum Android app version code supported by this catalog."
+        },
+        "allowedDomains": {
+          "type": "array",
+          "description": "Bounded list (max 25) of hostnames permitted in the Android WebView whitelist."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Whether this catalog and its games are publicly readable for Android fetching."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "schemaVersion",
+        "baseUrl",
+        "sdkUrl",
+        "minAppVersion",
+        "allowedDomains",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameEntry": {
+      "title": "GameEntry",
+      "description": "Individual HTML5 game record inside a game catalog.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "URL-safe slug identifier used by the Android app and SDK."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owning developer."
+        },
+        "catalogId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent catalog document ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Game display title."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 280,
+          "description": "Short summary shown in Android launcher cards."
+        },
+        "url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 500,
+          "description": "HTTPS launch URL of the HTML5 game."
+        },
+        "thumbnail": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Cover artwork URL (HTTPS or local asset path)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["arcade", "puzzle", "casual", "action", "board", "sports"],
+          "description": "Primary genre category."
+        },
+        "orientation": {
+          "type": "string",
+          "enum": ["portrait", "landscape", "any"],
+          "description": "Preferred Android WebView screen orientation."
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9.\\-]+$",
+          "description": "Game release version string."
+        },
+        "minAppVersion": {
+          "type": "integer",
+          "description": "Minimum Android app version code required to launch this game."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Remote kill-switch flag to show or hide the game."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Highlights the game in featured launcher slots."
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Ascending display order integer."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "catalogId",
+        "title",
+        "description",
+        "url",
+        "thumbnail",
+        "category",
+        "orientation",
+        "version",
+        "minAppVersion",
+        "enabled",
+        "featured",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/catalogs/{catalogId}": {
+      "schema": {
+        "$ref": "#/entities/Catalog"
+      },
+      "description": "Stores developer-owned catalog configurations. Publicly readable by ID when isPublic is true; writable only by the verified owner."
+    },
+    "/catalogs/{catalogId}/games/{gameId}": {
+      "schema": {
+        "$ref": "#/entities/GameEntry"
+      },
+      "description": "Stores individual HTML5 games inside a catalog. Publicly readable when parent catalog has isPublic == true; writable only by the verified parent catalog owner."
+    }
+  }
+}

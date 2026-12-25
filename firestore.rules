@@ -1,0 +1,193 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Shared hardened primitives ----
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSlug(id) {
+      return id is string && id.size() >= 1 && id.size() <= 64 && id.matches('^[a-z0-9\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidOptionalUrl(val, maxLen) {
+      return val is string
+        && val.size() <= maxLen
+        && (
+          val.size() == 0
+          || val.matches('^https://[^\\s]+$')
+          || val.matches('^/[a-zA-Z0-9_\\-./]+$')
+        );
+    }
+
+    function isValidAllowedDomains(domains) {
+      return domains is list
+        && domains.size() <= 25
+        && (domains.size() == 0 || (domains[0] is string && domains[0].size() >= 1 && domains[0].size() <= 120));
+    }
+
+    function isValidCatalog(data) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'schemaVersion', 'baseUrl', 'sdkUrl',
+          'minAppVersion', 'allowedDomains', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'schemaVersion', 'baseUrl', 'sdkUrl',
+          'minAppVersion', 'allowedDomains', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.schemaVersion is int && data.schemaVersion >= 1 && data.schemaVersion <= 100
+        && isValidOptionalUrl(data.baseUrl, 300)
+        && isValidOptionalUrl(data.sdkUrl, 300)
+        && data.minAppVersion is int && data.minAppVersion >= 1 && data.minAppVersion <= 100000
+        && isValidAllowedDomains(data.allowedDomains)
+        && data.isPublic is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGame(data, catalogId, gameId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'catalogId', 'title', 'description', 'url',
+          'thumbnail', 'category', 'orientation', 'version',
+          'minAppVersion', 'enabled', 'featured', 'sortOrder', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'catalogId', 'title', 'description', 'url',
+          'thumbnail', 'category', 'orientation', 'version',
+          'minAppVersion', 'enabled', 'featured', 'sortOrder', 'createdAt', 'updatedAt'
+        ])
+        && isValidSlug(data.id) && data.id == gameId
+        && data.ownerId is string && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && isValidId(data.catalogId) && data.catalogId == catalogId
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 80
+        && data.description is string && data.description.size() <= 280
+        && data.url is string && data.url.size() >= 8 && data.url.size() <= 500 && data.url.matches('^https://[^\\s]+$')
+        && isValidOptionalUrl(data.thumbnail, 500)
+        && data.category in ['arcade', 'puzzle', 'casual', 'action', 'board', 'sports']
+        && data.orientation in ['portrait', 'landscape', 'any']
+        && data.version is string && data.version.size() >= 1 && data.version.size() <= 24 && data.version.matches('^[a-zA-Z0-9.\\-]+$')
+        && data.minAppVersion is int && data.minAppVersion >= 1 && data.minAppVersion <= 100000
+        && data.enabled is bool
+        && data.featured is bool
+        && data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 10000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function catalogPath(catalogId) {
+      return /databases/$(database)/documents/catalogs/$(catalogId);
+    }
+
+    function isParentCatalogPublic(catalogId) {
+      return exists(catalogPath(catalogId)) && get(catalogPath(catalogId)).data.isPublic == true;
+    }
+
+    function isParentCatalogOwner(catalogId) {
+      return isSignedIn() && exists(catalogPath(catalogId)) && get(catalogPath(catalogId)).data.ownerId == request.auth.uid;
+    }
+
+    // ---- Catalogs collection ----
+    match /catalogs/{catalogId} {
+      allow get: if isValidId(catalogId)
+        && (
+          existing().isPublic == true
+          || (isSignedIn() && existing().ownerId == request.auth.uid)
+        );
+
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(catalogId)
+        && isValidCatalog(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(catalogId)
+        && isValidCatalog(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'schemaVersion', 'baseUrl', 'sdkUrl',
+            'minAppVersion', 'allowedDomains', 'isPublic', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(catalogId)
+        && existing().ownerId == request.auth.uid;
+
+      // ---- Games subcollection ----
+      match /games/{gameId} {
+        allow get: if isValidId(catalogId)
+          && isValidSlug(gameId)
+          && (isParentCatalogPublic(catalogId) || isParentCatalogOwner(catalogId));
+
+        allow list: if isValidId(catalogId)
+          && (isParentCatalogPublic(catalogId) || isParentCatalogOwner(catalogId));
+
+        allow create: if isVerifiedUser()
+          && isValidId(catalogId)
+          && isValidSlug(gameId)
+          && isValidGame(incoming(), catalogId, gameId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isParentCatalogOwner(catalogId);
+
+        allow update: if isVerifiedUser()
+          && isValidId(catalogId)
+          && isValidSlug(gameId)
+          && isValidGame(incoming(), catalogId, gameId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().catalogId == existing().catalogId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && isParentCatalogOwner(catalogId)
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'description', 'url', 'thumbnail', 'category',
+              'orientation', 'version', 'minAppVersion', 'enabled',
+              'featured', 'sortOrder', 'updatedAt'
+            ])
+          );
+
+        allow delete: if isVerifiedUser()
+          && isValidId(catalogId)
+          && isValidSlug(gameId)
+          && existing().ownerId == request.auth.uid
+          && isParentCatalogOwner(catalogId);
+      }
+    }
+  }
+}
