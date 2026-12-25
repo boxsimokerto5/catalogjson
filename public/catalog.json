@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "name": "Gabut Games Catalog",
   "baseUrl": "https://game.gabutgame.my.id",
   "sdkUrl": "https://game.gabutgame.my.id/sdk/gabut-sdk.js",
   "minAppVersion": 1,
   "allowedDomains": [
     "gabut-bubble-shoter.khususmyasn.workers.dev",
-    "game.gabutgame.my.id"
+    "game.gabutgame.my.id",
+    "chess-kingdom.eccko-w9.workers.dev"
   ],
   "games": [
     {
@@ -37,6 +38,20 @@
       "enabled": true,
       "featured": true,
       "sortOrder": 1
+    },
+    {
+      "id": "chess-kingdom",
+      "title": "Chess Kingdom",
+      "description": "Asah strategi catur klasik melawan lawan di kerajaan papan bidak.",
+      "url": "https://chess-kingdom.eccko-w9.workers.dev/",
+      "thumbnail": "https://game.gabutgame.my.id/assets/chess-kingdom.jpg",
+      "category": "board",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "minAppVersion": 1,
+      "enabled": true,
+      "featured": true,
+      "sortOrder": 2
     }
   ]
 }

@@ -34,11 +34,21 @@ import type { ActiveTab, CatalogRecord, GameCategory, GameRecord } from './types
 
 const LOCAL_CATALOG_KEY = 'gabut_studio_catalog_v1';
 const LOCAL_GAMES_KEY = 'gabut_studio_games_v1';
+const CHESS_SEED_FLAG = 'gabut_seed_chess_kingdom_v1';
 
 function readLocalCatalog(): CatalogRecord {
   try {
     const raw = localStorage.getItem(LOCAL_CATALOG_KEY);
-    if (raw) return JSON.parse(raw) as CatalogRecord;
+    if (raw) {
+      const parsed = JSON.parse(raw) as CatalogRecord;
+      if (!localStorage.getItem(CHESS_SEED_FLAG)) {
+        const host = 'chess-kingdom.eccko-w9.workers.dev';
+        if (Array.isArray(parsed.allowedDomains) && !parsed.allowedDomains.includes(host)) {
+          parsed.allowedDomains = [...parsed.allowedDomains, host];
+        }
+      }
+      return parsed;
+    }
   } catch {
     // Fallback to default
   }
@@ -46,16 +56,27 @@ function readLocalCatalog(): CatalogRecord {
 }
 
 function readLocalGames(): GameRecord[] {
+  const defaults = createDefaultGames(DEFAULT_CATALOG_ID, 'local');
   try {
     const raw = localStorage.getItem(LOCAL_GAMES_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as GameRecord[];
-      if (Array.isArray(parsed)) return parsed;
+      if (Array.isArray(parsed)) {
+        if (!localStorage.getItem(CHESS_SEED_FLAG)) {
+          const chess = defaults.find((g) => g.id === 'chess-kingdom');
+          if (chess && !parsed.some((g) => g.id === 'chess-kingdom')) {
+            parsed.push(chess);
+          }
+          localStorage.setItem(CHESS_SEED_FLAG, '1');
+        }
+        return parsed;
+      }
     }
   } catch {
     // Fallback to default
   }
-  return createDefaultGames(DEFAULT_CATALOG_ID, 'local');
+  localStorage.setItem(CHESS_SEED_FLAG, '1');
+  return defaults;
 }
 
 function StudioApp() {

@@ -9,6 +9,10 @@ export const PRESET_THUMBNAILS = [
     label: 'Jelly Boom',
     url: '/src/assets/images/game_jelly_boom_1798179359748.jpg',
   },
+  {
+    label: 'Chess Kingdom',
+    url: '/src/assets/images/game_chess_kingdom_1798212693730.jpg',
+  },
 ] as const;
 
 export const DEFAULT_CATALOG_ID = 'gabut-main';
@@ -25,6 +29,7 @@ export function createDefaultCatalog(ownerId = 'local'): CatalogRecord {
     allowedDomains: [
       'gabut-bubble-shoter.khususmyasn.workers.dev',
       'game.gabutgame.my.id',
+      'chess-kingdom.eccko-w9.workers.dev',
     ],
     isPublic: true,
     createdAt: '2026-12-24T00:00:00.000Z',
@@ -72,6 +77,24 @@ export function createDefaultGames(
       sortOrder: 1,
       createdAt: '2026-12-24T00:00:00.000Z',
       updatedAt: '2026-12-24T00:00:00.000Z',
+    },
+    {
+      id: 'chess-kingdom',
+      ownerId,
+      catalogId,
+      title: 'Chess Kingdom',
+      description: 'Asah strategi catur klasik melawan lawan di kerajaan papan bidak.',
+      url: 'https://chess-kingdom.eccko-w9.workers.dev/',
+      thumbnail: PRESET_THUMBNAILS[2].url,
+      category: 'board',
+      orientation: 'portrait',
+      version: '1.0.0',
+      minAppVersion: 1,
+      enabled: true,
+      featured: true,
+      sortOrder: 2,
+      createdAt: '2026-12-25T00:00:00.000Z',
+      updatedAt: '2026-12-25T00:00:00.000Z',
     },
   ];
 }
