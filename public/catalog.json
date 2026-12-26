@@ -10,7 +10,8 @@
     "game.gabutgame.my.id",
     "chess-kingdom.eccko-w9.workers.dev",
     "blockblast-pingguin.eccko-w9.workers.dev",
-    "bike-race.eccko-w9.workers.dev"
+    "bike-race.eccko-w9.workers.dev",
+    "tetris-3d.eccko-w9.workers.dev"
   ],
   "games": [
     {
@@ -82,6 +83,20 @@
       "enabled": true,
       "featured": true,
       "sortOrder": 4
+    },
+    {
+      "id": "tetris-3d",
+      "title": "Tetris 3D",
+      "description": "Susun balok 3D pastel di papan kayu estetik, bersihkan baris dan kejar skor tertinggi.",
+      "url": "https://tetris-3d.eccko-w9.workers.dev/",
+      "thumbnail": "https://catalogjson.eccko-w9.workers.dev/thumbs/tetris-3d.jpg",
+      "category": "puzzle",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "minAppVersion": 1,
+      "enabled": true,
+      "featured": true,
+      "sortOrder": 5
     }
   ]
 }

@@ -28,6 +28,11 @@ export const PRESET_THUMBNAILS = [
     label: 'Bike Race',
     url: '/src/assets/images/game_bike_race_1798265919901.jpg',
   },
+  {
+    id: 'tetris-3d',
+    label: 'Tetris 3D',
+    url: '/src/assets/images/game_tetris_3d_clean_1798288002647.jpg',
+  },
 ] as const;
 
 export const DEFAULT_CATALOG_ID = 'gabut-main';
@@ -58,10 +63,11 @@ export function createDefaultCatalog(ownerId = 'local'): CatalogRecord {
       'chess-kingdom.eccko-w9.workers.dev',
       'blockblast-pingguin.eccko-w9.workers.dev',
       'bike-race.eccko-w9.workers.dev',
+      'tetris-3d.eccko-w9.workers.dev',
     ],
     isPublic: true,
     createdAt: '2026-12-24T00:00:00.000Z',
-    updatedAt: '2026-12-25T00:00:00.000Z',
+    updatedAt: '2026-12-26T00:00:00.000Z',
   };
 }
 
@@ -157,6 +163,24 @@ export function createDefaultGames(
       enabled: true,
       featured: true,
       sortOrder: 4,
+      createdAt: '2026-12-26T00:00:00.000Z',
+      updatedAt: '2026-12-26T00:00:00.000Z',
+    },
+    {
+      id: 'tetris-3d',
+      ownerId,
+      catalogId,
+      title: 'Tetris 3D',
+      description: 'Susun balok 3D pastel di papan kayu estetik, bersihkan baris dan kejar skor tertinggi.',
+      url: 'https://tetris-3d.eccko-w9.workers.dev/',
+      thumbnail: PRESET_THUMBNAILS[5].url,
+      category: 'puzzle',
+      orientation: 'portrait',
+      version: '1.0.0',
+      minAppVersion: 1,
+      enabled: true,
+      featured: true,
+      sortOrder: 5,
       createdAt: '2026-12-26T00:00:00.000Z',
       updatedAt: '2026-12-26T00:00:00.000Z',
     },
