@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "name": "Gabut Games Catalog",
   "baseUrl": "https://catalogjson.eccko-w9.workers.dev",
   "sdkUrl": "https://game.gabutgame.my.id/sdk/gabut-sdk.js",
@@ -9,7 +9,8 @@
     "gabut-bubble-shoter.khususmyasn.workers.dev",
     "game.gabutgame.my.id",
     "chess-kingdom.eccko-w9.workers.dev",
-    "blockblast-pingguin.eccko-w9.workers.dev"
+    "blockblast-pingguin.eccko-w9.workers.dev",
+    "bike-race.eccko-w9.workers.dev"
   ],
   "games": [
     {
@@ -67,6 +68,20 @@
       "enabled": true,
       "featured": true,
       "sortOrder": 3
+    },
+    {
+      "id": "bike-race",
+      "title": "Bike Race",
+      "description": "Balap sepeda 3D low-poly melintasi lintasan pegunungan, atur stamina dan sprint menuju garis finish.",
+      "url": "https://bike-race.eccko-w9.workers.dev/",
+      "thumbnail": "https://catalogjson.eccko-w9.workers.dev/thumbs/bike-race.jpg",
+      "category": "sports",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "minAppVersion": 1,
+      "enabled": true,
+      "featured": true,
+      "sortOrder": 4
     }
   ]
 }

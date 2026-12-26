@@ -162,7 +162,7 @@ export function CatalogView({
             >
               Semua
             </button>
-            {GAME_CATEGORIES.slice(0, 5).map((cat) => (
+            {GAME_CATEGORIES.map((cat) => (
               <button
                 key={cat.value}
                 type="button"

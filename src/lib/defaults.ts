@@ -23,6 +23,11 @@ export const PRESET_THUMBNAILS = [
     label: 'Block Blast Pingguin',
     url: '/src/assets/images/game_blockblast_pingguin_1798214036091.jpg',
   },
+  {
+    id: 'bike-race',
+    label: 'Bike Race',
+    url: '/src/assets/images/game_bike_race_1798265919901.jpg',
+  },
 ] as const;
 
 export const DEFAULT_CATALOG_ID = 'gabut-main';
@@ -52,6 +57,7 @@ export function createDefaultCatalog(ownerId = 'local'): CatalogRecord {
       'game.gabutgame.my.id',
       'chess-kingdom.eccko-w9.workers.dev',
       'blockblast-pingguin.eccko-w9.workers.dev',
+      'bike-race.eccko-w9.workers.dev',
     ],
     isPublic: true,
     createdAt: '2026-12-24T00:00:00.000Z',
@@ -135,6 +141,24 @@ export function createDefaultGames(
       sortOrder: 3,
       createdAt: '2026-12-25T00:00:00.000Z',
       updatedAt: '2026-12-25T00:00:00.000Z',
+    },
+    {
+      id: 'bike-race',
+      ownerId,
+      catalogId,
+      title: 'Bike Race',
+      description: 'Balap sepeda 3D low-poly melintasi lintasan pegunungan, atur stamina dan sprint menuju garis finish.',
+      url: 'https://bike-race.eccko-w9.workers.dev/',
+      thumbnail: PRESET_THUMBNAILS[4].url,
+      category: 'sports',
+      orientation: 'portrait',
+      version: '1.0.0',
+      minAppVersion: 1,
+      enabled: true,
+      featured: true,
+      sortOrder: 4,
+      createdAt: '2026-12-26T00:00:00.000Z',
+      updatedAt: '2026-12-26T00:00:00.000Z',
     },
   ];
 }
