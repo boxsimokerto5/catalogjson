@@ -34,7 +34,7 @@ import type { ActiveTab, CatalogRecord, GameCategory, GameRecord } from './types
 
 const LOCAL_CATALOG_KEY = 'gabut_studio_catalog_v1';
 const LOCAL_GAMES_KEY = 'gabut_studio_games_v1';
-const SEED_SYNC_FLAG = 'gabut_seed_sync_v4';
+const SEED_SYNC_FLAG = 'gabut_seed_sync_v5';
 
 function readLocalCatalog(): CatalogRecord {
   try {
@@ -47,6 +47,7 @@ function readLocalCatalog(): CatalogRecord {
           'blockblast-pingguin.eccko-w9.workers.dev',
           'bike-race.eccko-w9.workers.dev',
           'tetris-3d.eccko-w9.workers.dev',
+          'ular-tangga-ceria.eccko-w9.workers.dev',
         ];
         const current = Array.isArray(parsed.allowedDomains) ? parsed.allowedDomains : [];
         parsed.allowedDomains = Array.from(new Set([...current, ...extraHosts]));
@@ -70,7 +71,7 @@ function readLocalGames(): GameRecord[] {
       const parsed = JSON.parse(raw) as GameRecord[];
       if (Array.isArray(parsed)) {
         if (!localStorage.getItem(SEED_SYNC_FLAG)) {
-          for (const id of ['chess-kingdom', 'blockblast-pingguin', 'bike-race', 'tetris-3d']) {
+          for (const id of ['chess-kingdom', 'blockblast-pingguin', 'bike-race', 'tetris-3d', 'ular-tangga-ceria']) {
             const seed = defaults.find((g) => g.id === id);
             if (seed && !parsed.some((g) => g.id === id)) {
               parsed.push(seed);

@@ -11,7 +11,8 @@
     "chess-kingdom.eccko-w9.workers.dev",
     "blockblast-pingguin.eccko-w9.workers.dev",
     "bike-race.eccko-w9.workers.dev",
-    "tetris-3d.eccko-w9.workers.dev"
+    "tetris-3d.eccko-w9.workers.dev",
+    "ular-tangga-ceria.eccko-w9.workers.dev"
   ],
   "games": [
     {
@@ -97,6 +98,20 @@
       "enabled": true,
       "featured": true,
       "sortOrder": 5
+    },
+    {
+      "id": "ular-tangga-ceria",
+      "title": "Ular Tangga",
+      "description": "Lempar dadu, naiki tangga, hindari ular warna-warni, dan jadilah yang pertama mencapai petak 100.",
+      "url": "https://ular-tangga-ceria.eccko-w9.workers.dev/",
+      "thumbnail": "https://catalogjson.eccko-w9.workers.dev/thumbs/ular-tangga-ceria.jpg",
+      "category": "board",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "minAppVersion": 1,
+      "enabled": true,
+      "featured": true,
+      "sortOrder": 6
     }
   ]
 }
