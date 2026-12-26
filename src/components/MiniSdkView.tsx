@@ -31,7 +31,7 @@ export function MiniSdkView({
   bridgeName,
   onChangeBridgeName,
 }: MiniSdkViewProps) {
-  const [selectedGameId, setSelectedGameId] = useState(games[0]?.id || 'jelly-boom');
+  const [selectedGameId, setSelectedGameId] = useState(games[0]?.id || 'bubble-shooter');
   const [copiedTarget, setCopiedTarget] = useState<string | null>(null);
 
   const sdkCode = useMemo(() => generateMiniSdkJs(bridgeName), [bridgeName]);

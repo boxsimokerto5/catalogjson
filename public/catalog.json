@@ -7,7 +7,6 @@
   "minAppVersion": 1,
   "allowedDomains": [
     "gabut-bubble-shoter.khususmyasn.workers.dev",
-    "game.gabutgame.my.id",
     "chess-kingdom.eccko-w9.workers.dev",
     "blockblast-pingguin.eccko-w9.workers.dev",
     "bike-race.eccko-w9.workers.dev",
@@ -30,20 +29,6 @@
       "sortOrder": 0
     },
     {
-      "id": "jelly-boom",
-      "title": "Jelly Boom",
-      "description": "Susun dan ledakkan jeli warna cerah untuk meraih skor tertinggi.",
-      "url": "https://game.gabutgame.my.id/game/mini/jellyboom.html",
-      "thumbnail": "https://catalogjson.eccko-w9.workers.dev/thumbs/jelly-boom.jpg",
-      "category": "puzzle",
-      "orientation": "portrait",
-      "version": "1.0.0",
-      "minAppVersion": 1,
-      "enabled": true,
-      "featured": true,
-      "sortOrder": 1
-    },
-    {
       "id": "chess-kingdom",
       "title": "Chess Kingdom",
       "description": "Asah strategi catur klasik melawan lawan di kerajaan papan bidak.",
@@ -55,7 +40,7 @@
       "minAppVersion": 1,
       "enabled": true,
       "featured": true,
-      "sortOrder": 2
+      "sortOrder": 1
     },
     {
       "id": "blockblast-pingguin",
@@ -69,7 +54,7 @@
       "minAppVersion": 1,
       "enabled": true,
       "featured": true,
-      "sortOrder": 3
+      "sortOrder": 2
     },
     {
       "id": "bike-race",
@@ -83,7 +68,7 @@
       "minAppVersion": 1,
       "enabled": true,
       "featured": true,
-      "sortOrder": 4
+      "sortOrder": 3
     },
     {
       "id": "tetris-3d",
@@ -97,7 +82,7 @@
       "minAppVersion": 1,
       "enabled": true,
       "featured": true,
-      "sortOrder": 5
+      "sortOrder": 4
     },
     {
       "id": "ular-tangga-ceria",
@@ -111,7 +96,7 @@
       "minAppVersion": 1,
       "enabled": true,
       "featured": true,
-      "sortOrder": 6
+      "sortOrder": 5
     }
   ]
 }

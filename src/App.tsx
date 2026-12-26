@@ -34,7 +34,7 @@ import type { ActiveTab, CatalogRecord, GameCategory, GameRecord } from './types
 
 const LOCAL_CATALOG_KEY = 'gabut_studio_catalog_v1';
 const LOCAL_GAMES_KEY = 'gabut_studio_games_v1';
-const SEED_SYNC_FLAG = 'gabut_seed_sync_v5';
+const SEED_SYNC_FLAG = 'gabut_seed_sync_v6';
 
 function readLocalCatalog(): CatalogRecord {
   try {
@@ -50,7 +50,9 @@ function readLocalCatalog(): CatalogRecord {
           'ular-tangga-ceria.eccko-w9.workers.dev',
         ];
         const current = Array.isArray(parsed.allowedDomains) ? parsed.allowedDomains : [];
-        parsed.allowedDomains = Array.from(new Set([...current, ...extraHosts]));
+        parsed.allowedDomains = Array.from(new Set([...current, ...extraHosts])).filter(
+          (host) => host !== 'game.gabutgame.my.id',
+        );
         if (!parsed.baseUrl || parsed.baseUrl === 'https://game.gabutgame.my.id') {
           parsed.baseUrl = 'https://catalogjson.eccko-w9.workers.dev';
         }
@@ -71,13 +73,15 @@ function readLocalGames(): GameRecord[] {
       const parsed = JSON.parse(raw) as GameRecord[];
       if (Array.isArray(parsed)) {
         if (!localStorage.getItem(SEED_SYNC_FLAG)) {
+          const cleaned = parsed.filter((g) => g.id !== 'jelly-boom');
           for (const id of ['chess-kingdom', 'blockblast-pingguin', 'bike-race', 'tetris-3d', 'ular-tangga-ceria']) {
             const seed = defaults.find((g) => g.id === id);
-            if (seed && !parsed.some((g) => g.id === id)) {
-              parsed.push(seed);
+            if (seed && !cleaned.some((g) => g.id === id)) {
+              cleaned.push(seed);
             }
           }
           localStorage.setItem(SEED_SYNC_FLAG, '1');
+          return cleaned;
         }
         return parsed;
       }
