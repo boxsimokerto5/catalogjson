@@ -38,6 +38,11 @@ export const PRESET_THUMBNAILS = [
     label: 'Dapur Rapi',
     url: '/src/assets/images/game_dapur_rapi_1798436461629.jpg',
   },
+  {
+    id: 'zuma-geccko-game',
+    label: 'Zuma',
+    url: '/src/assets/images/game_zuma_geccko_1798458243083.jpg',
+  },
 ] as const;
 
 export const DEFAULT_CATALOG_ID = 'gabut-main';
@@ -70,10 +75,11 @@ export function createDefaultCatalog(ownerId = 'local'): CatalogRecord {
       'tetris-3d.eccko-w9.workers.dev',
       'ular-tangga-ceria.eccko-w9.workers.dev',
       'dapur-rapi.eccko-w9.workers.dev',
+      'zuma-geccko-game.eccko-w9.workers.dev',
     ],
     isPublic: true,
     createdAt: '2026-12-24T00:00:00.000Z',
-    updatedAt: '2026-12-27T00:00:00.000Z',
+    updatedAt: '2026-12-28T00:00:00.000Z',
   };
 }
 
@@ -207,6 +213,24 @@ export function createDefaultGames(
       sortOrder: 6,
       createdAt: '2026-12-27T00:00:00.000Z',
       updatedAt: '2026-12-27T00:00:00.000Z',
+    },
+    {
+      id: 'zuma-geccko-game',
+      ownerId,
+      catalogId,
+      title: 'Zuma',
+      description: 'Tembak dan cocokkan kelereng kristal di hutan kuil kuno dengan penembak scarab emas untuk menyelamatkan karakter.',
+      url: 'https://zuma-geccko-game.eccko-w9.workers.dev/',
+      thumbnail: PRESET_THUMBNAILS[7].url,
+      category: 'arcade',
+      orientation: 'portrait',
+      version: '1.0.0',
+      minAppVersion: 1,
+      enabled: true,
+      featured: true,
+      sortOrder: 7,
+      createdAt: '2026-12-28T00:00:00.000Z',
+      updatedAt: '2026-12-28T00:00:00.000Z',
     },
   ];
 }
