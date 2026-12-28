@@ -33,6 +33,11 @@ export const PRESET_THUMBNAILS = [
     label: 'Ular Tangga',
     url: '/src/assets/images/game_ular_tangga_ceria_final_1798322589886.jpg',
   },
+  {
+    id: 'dapur-rapi',
+    label: 'Dapur Rapi',
+    url: '/src/assets/images/game_dapur_rapi_1798436461629.jpg',
+  },
 ] as const;
 
 export const DEFAULT_CATALOG_ID = 'gabut-main';
@@ -64,10 +69,11 @@ export function createDefaultCatalog(ownerId = 'local'): CatalogRecord {
       'bike-race.eccko-w9.workers.dev',
       'tetris-3d.eccko-w9.workers.dev',
       'ular-tangga-ceria.eccko-w9.workers.dev',
+      'dapur-rapi.eccko-w9.workers.dev',
     ],
     isPublic: true,
     createdAt: '2026-12-24T00:00:00.000Z',
-    updatedAt: '2026-12-26T00:00:00.000Z',
+    updatedAt: '2026-12-27T00:00:00.000Z',
   };
 }
 
@@ -183,6 +189,24 @@ export function createDefaultGames(
       sortOrder: 5,
       createdAt: '2026-12-26T00:00:00.000Z',
       updatedAt: '2026-12-26T00:00:00.000Z',
+    },
+    {
+      id: 'dapur-rapi',
+      ownerId,
+      catalogId,
+      title: 'Dapur Rapi',
+      description: 'Rapikan dan tata peralatan dapur dengan tepat agar dapur kembali bersih dan tertata.',
+      url: 'https://dapur-rapi.eccko-w9.workers.dev/',
+      thumbnail: PRESET_THUMBNAILS[6].url,
+      category: 'puzzle',
+      orientation: 'portrait',
+      version: '1.0.0',
+      minAppVersion: 1,
+      enabled: true,
+      featured: true,
+      sortOrder: 6,
+      createdAt: '2026-12-27T00:00:00.000Z',
+      updatedAt: '2026-12-27T00:00:00.000Z',
     },
   ];
 }
