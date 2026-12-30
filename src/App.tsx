@@ -34,7 +34,7 @@ import type { ActiveTab, CatalogRecord, GameCategory, GameRecord } from './types
 
 const LOCAL_CATALOG_KEY = 'gabut_studio_catalog_v1';
 const LOCAL_GAMES_KEY = 'gabut_studio_games_v1';
-const SEED_SYNC_FLAG = 'gabut_seed_sync_v10';
+const SEED_SYNC_FLAG = 'gabut_seed_sync_v11';
 
 function readLocalCatalog(): CatalogRecord {
   try {
@@ -52,6 +52,7 @@ function readLocalCatalog(): CatalogRecord {
           'zuma-geccko-game.eccko-w9.workers.dev',
           'stack-sort-warung-kelontong.eccko-w9.workers.dev',
           'juragan-angkot.eccko-w9.workers.dev',
+          'berburu-aril.eccko-w9.workers.dev',
         ];
         const current = Array.isArray(parsed.allowedDomains) ? parsed.allowedDomains : [];
         parsed.allowedDomains = Array.from(new Set([...current, ...extraHosts])).filter(
@@ -78,7 +79,7 @@ function readLocalGames(): GameRecord[] {
       if (Array.isArray(parsed)) {
         if (!localStorage.getItem(SEED_SYNC_FLAG)) {
           const cleaned = parsed.filter((g) => g.id !== 'jelly-boom');
-          for (const id of ['chess-kingdom', 'blockblast-pingguin', 'bike-race', 'tetris-3d', 'ular-tangga-ceria', 'dapur-rapi', 'zuma-geccko-game', 'stack-sort-warung-kelontong', 'juragan-angkot']) {
+          for (const id of ['chess-kingdom', 'blockblast-pingguin', 'bike-race', 'tetris-3d', 'ular-tangga-ceria', 'dapur-rapi', 'zuma-geccko-game', 'stack-sort-warung-kelontong', 'juragan-angkot', 'berburu-aril']) {
             const seed = defaults.find((g) => g.id === id);
             if (seed && !cleaned.some((g) => g.id === id)) {
               cleaned.push(seed);

@@ -15,7 +15,8 @@
     "dapur-rapi.eccko-w9.workers.dev",
     "zuma-geccko-game.eccko-w9.workers.dev",
     "stack-sort-warung-kelontong.eccko-w9.workers.dev",
-    "juragan-angkot.eccko-w9.workers.dev"
+    "juragan-angkot.eccko-w9.workers.dev",
+    "berburu-aril.eccko-w9.workers.dev"
   ],
   "games": [
     {
@@ -157,6 +158,20 @@
       "enabled": true,
       "featured": true,
       "sortOrder": 9
+    },
+    {
+      "id": "berburu-aril",
+      "title": "Berburu Aril",
+      "description": "Cari dan kejar Aril yang bersembunyi di dalam rumah dengan bantuan petunjuk, radar suara, senter, dan camilan.",
+      "url": "https://berburu-aril.eccko-w9.workers.dev/",
+      "thumbnail": "https://catalogjson.eccko-w9.workers.dev/thumbs/berburu-aril.jpg",
+      "category": "puzzle",
+      "orientation": "landscape",
+      "version": "1.0.0",
+      "minAppVersion": 1,
+      "enabled": true,
+      "featured": true,
+      "sortOrder": 10
     }
   ]
 }
