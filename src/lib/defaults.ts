@@ -48,6 +48,11 @@ export const PRESET_THUMBNAILS = [
     label: 'Stack Sort Warung Kelontong',
     url: '/src/assets/images/game_warung_kelontong_1798468348553.jpg',
   },
+  {
+    id: 'juragan-angkot',
+    label: 'Juragan Angkot',
+    url: '/src/assets/images/game_juragan_angkot_1798634556342.jpg',
+  },
 ] as const;
 
 export const DEFAULT_CATALOG_ID = 'gabut-main';
@@ -82,10 +87,11 @@ export function createDefaultCatalog(ownerId = 'local'): CatalogRecord {
       'dapur-rapi.eccko-w9.workers.dev',
       'zuma-geccko-game.eccko-w9.workers.dev',
       'stack-sort-warung-kelontong.eccko-w9.workers.dev',
+      'juragan-angkot.eccko-w9.workers.dev',
     ],
     isPublic: true,
     createdAt: '2026-12-24T00:00:00.000Z',
-    updatedAt: '2026-12-28T00:00:00.000Z',
+    updatedAt: '2026-12-30T00:00:00.000Z',
   };
 }
 
@@ -255,6 +261,24 @@ export function createDefaultGames(
       sortOrder: 8,
       createdAt: '2026-12-28T00:00:00.000Z',
       updatedAt: '2026-12-28T00:00:00.000Z',
+    },
+    {
+      id: 'juragan-angkot',
+      ownerId,
+      catalogId,
+      title: 'Juragan Angkot',
+      description: 'Tarik jalur angkot melewati titik jemput penumpang menuju parkiran sesuai warna tanpa bertabrakan.',
+      url: 'https://juragan-angkot.eccko-w9.workers.dev/',
+      thumbnail: PRESET_THUMBNAILS[9].url,
+      category: 'arcade',
+      orientation: 'portrait',
+      version: '1.0.0',
+      minAppVersion: 1,
+      enabled: true,
+      featured: true,
+      sortOrder: 9,
+      createdAt: '2026-12-30T00:00:00.000Z',
+      updatedAt: '2026-12-30T00:00:00.000Z',
     },
   ];
 }
