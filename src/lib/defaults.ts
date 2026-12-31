@@ -58,6 +58,11 @@ export const PRESET_THUMBNAILS = [
     label: 'Berburu Aril',
     url: '/src/assets/images/game_berburu_aril_1798641954717.jpg',
   },
+  {
+    id: 'sortir-jamu-3d',
+    label: 'Sortir Jamu',
+    url: '/src/assets/images/game_sortir_jamu_3d_1798697991827.jpg',
+  },
 ] as const;
 
 export const DEFAULT_CATALOG_ID = 'gabut-main';
@@ -94,6 +99,7 @@ export function createDefaultCatalog(ownerId = 'local'): CatalogRecord {
       'stack-sort-warung-kelontong.eccko-w9.workers.dev',
       'juragan-angkot.eccko-w9.workers.dev',
       'berburu-aril.eccko-w9.workers.dev',
+      'sortir-jamu-3d.eccko-w9.workers.dev',
     ],
     isPublic: true,
     createdAt: '2026-12-24T00:00:00.000Z',
@@ -303,6 +309,24 @@ export function createDefaultGames(
       sortOrder: 10,
       createdAt: '2026-12-30T00:00:00.000Z',
       updatedAt: '2026-12-30T00:00:00.000Z',
+    },
+    {
+      id: 'sortir-jamu-3d',
+      ownerId,
+      catalogId,
+      title: 'Sortir Jamu',
+      description: 'Tuang dan pisahkan lapisan jamu tradisional warna-warni ke dalam botol kaca yang sesuai hingga seluruh rak rapi.',
+      url: 'https://sortir-jamu-3d.eccko-w9.workers.dev/',
+      thumbnail: PRESET_THUMBNAILS[11].url,
+      category: 'puzzle',
+      orientation: 'portrait',
+      version: '1.0.0',
+      minAppVersion: 1,
+      enabled: true,
+      featured: true,
+      sortOrder: 11,
+      createdAt: '2026-12-31T00:00:00.000Z',
+      updatedAt: '2026-12-31T00:00:00.000Z',
     },
   ];
 }
