@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-02",
   "name": "Gabut Games Catalog",
   "baseUrl": "https://catalogjson.eccko-w9.workers.dev",
   "sdkUrl": "https://game.gabutgame.my.id/sdk/gabut-sdk.js",
@@ -17,7 +17,8 @@
     "stack-sort-warung-kelontong.eccko-w9.workers.dev",
     "juragan-angkot.eccko-w9.workers.dev",
     "berburu-aril.eccko-w9.workers.dev",
-    "sortir-jamu-3d.eccko-w9.workers.dev"
+    "sortir-jamu-3d.eccko-w9.workers.dev",
+    "zuma-cosmos-galaksi.pages.dev"
   ],
   "games": [
     {
@@ -187,6 +188,20 @@
       "enabled": true,
       "featured": true,
       "sortOrder": 11
+    },
+    {
+      "id": "zuma-cosmos-galaksi",
+      "title": "Zuma Cosmos",
+      "description": "Tembak dan cocokkan bola energi planet di lintasan galaksi untuk menyelamatkan astronot dari asteroid lava.",
+      "url": "https://zuma-cosmos-galaksi.pages.dev/",
+      "thumbnail": "https://catalogjson.eccko-w9.workers.dev/thumbs/zuma-cosmos-galaksi.jpg",
+      "category": "arcade",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "minAppVersion": 1,
+      "enabled": true,
+      "featured": true,
+      "sortOrder": 12
     }
   ]
 }

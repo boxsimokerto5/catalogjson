@@ -63,6 +63,11 @@ export const PRESET_THUMBNAILS = [
     label: 'Sortir Jamu',
     url: '/src/assets/images/game_sortir_jamu_3d_1798697991827.jpg',
   },
+  {
+    id: 'zuma-cosmos-galaksi',
+    label: 'Zuma Cosmos',
+    url: '/src/assets/images/game_zuma_cosmos_1798854972647.jpg',
+  },
 ] as const;
 
 export const DEFAULT_CATALOG_ID = 'gabut-main';
@@ -100,10 +105,11 @@ export function createDefaultCatalog(ownerId = 'local'): CatalogRecord {
       'juragan-angkot.eccko-w9.workers.dev',
       'berburu-aril.eccko-w9.workers.dev',
       'sortir-jamu-3d.eccko-w9.workers.dev',
+      'zuma-cosmos-galaksi.pages.dev',
     ],
     isPublic: true,
     createdAt: '2026-12-24T00:00:00.000Z',
-    updatedAt: '2026-12-30T00:00:00.000Z',
+    updatedAt: '2027-01-02T00:00:00.000Z',
   };
 }
 
@@ -327,6 +333,24 @@ export function createDefaultGames(
       sortOrder: 11,
       createdAt: '2026-12-31T00:00:00.000Z',
       updatedAt: '2026-12-31T00:00:00.000Z',
+    },
+    {
+      id: 'zuma-cosmos-galaksi',
+      ownerId,
+      catalogId,
+      title: 'Zuma Cosmos',
+      description: 'Tembak dan cocokkan bola energi planet di lintasan galaksi untuk menyelamatkan astronot dari asteroid lava.',
+      url: 'https://zuma-cosmos-galaksi.pages.dev/',
+      thumbnail: PRESET_THUMBNAILS[12].url,
+      category: 'arcade',
+      orientation: 'portrait',
+      version: '1.0.0',
+      minAppVersion: 1,
+      enabled: true,
+      featured: true,
+      sortOrder: 12,
+      createdAt: '2027-01-02T00:00:00.000Z',
+      updatedAt: '2027-01-02T00:00:00.000Z',
     },
   ];
 }
