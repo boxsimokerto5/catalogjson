@@ -18,7 +18,8 @@
     "juragan-angkot.eccko-w9.workers.dev",
     "berburu-aril.eccko-w9.workers.dev",
     "sortir-jamu-3d.eccko-w9.workers.dev",
-    "zuma-cosmos-galaksi.pages.dev"
+    "zuma-cosmos-galaksi.pages.dev",
+    "canon-crash-3d.eccko-w9.workers.dev"
   ],
   "games": [
     {
@@ -202,6 +203,20 @@
       "enabled": true,
       "featured": true,
       "sortOrder": 12
+    },
+    {
+      "id": "canon-crash-3d",
+      "title": "Cannon Crash 3D",
+      "description": "Bidik dan tembak meriam untuk merobohkan menara balok es dan kaleng target di berbagai arena seru.",
+      "url": "https://canon-crash-3d.eccko-w9.workers.dev/",
+      "thumbnail": "https://catalogjson.eccko-w9.workers.dev/thumbs/canon-crash-3d.jpg",
+      "category": "arcade",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "minAppVersion": 1,
+      "enabled": true,
+      "featured": true,
+      "sortOrder": 13
     }
   ]
 }
